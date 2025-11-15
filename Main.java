@@ -2,6 +2,7 @@ import java.io.File;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Scanner;
 
 public class Main {
@@ -9,7 +10,8 @@ public class Main {
 
         ArrayList<TeamRecords> teamList = new ArrayList<>();
 
-        Scanner fileScanner = new Scanner(new File("sample_10.csv"));
+        Scanner fileScanner = new Scanner(new File("TeamRecord.csv"));
+
 
         if (fileScanner.hasNextLine()) {
             fileScanner.nextLine();
@@ -62,6 +64,7 @@ public class Main {
             System.out.println("1. Display all teams");
             System.out.println("2. Display teams with win rate above 0.5");
             System.out.println("3. Display all details");
+            System.out.println("4. Sort teams alphabetically");
             System.out.println("0. Exit");
             System.out.print("Enter choice: ");
 
@@ -89,13 +92,21 @@ public class Main {
                     System.out.println(t);
                 }
             }
+            if (choice ==4)
+            {
+                System.out.println("TEAMS SORTED ALPHABETICALLY");
+                 Collections.sort(teamList); 
+                for (TeamRecords t : teamList) {
+                    System.out.println(t.getTeamName());
+                }
+            }
 
             if (choice == 0) {
                 System.out.println("Exiting...");
                 break;
             }
 
-            if (choice < 0 || choice > 3) {
+            if (choice < 0 || choice > 4) {
                 System.out.println("Invalid choice, try again.");
             }
         }

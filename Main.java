@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Scanner;
+import java.util.Comparator;
 
 public class Main {
     public static void main(String[] args) throws Exception {
@@ -65,6 +66,9 @@ public class Main {
             System.out.println("2. Display teams with win rate above 0.5");
             System.out.println("3. Display all details");
             System.out.println("4. Sort teams alphabetically");
+            System.out.println("5. Sort teams by highest win rate");
+            System.out.println("6. Sort teams by founding date");
+            System.out.println("7. Search team name");
             System.out.println("0. Exit");
             System.out.print("Enter choice: ");
 
@@ -78,7 +82,7 @@ public class Main {
             }
 
             if (choice == 2) {
-                System.out.println("--- TEAMS WITH WIN RATE > 0.5 ---");
+                System.out.println(" TEAMS WITH WIN RATE > 0.5 ");
                 for (TeamRecords t : teamList) {
                     if (t.getWinRate() > 0.5) {
                         System.out.println(t.getTeamName());
@@ -87,7 +91,7 @@ public class Main {
             }
 
             if (choice == 3) {
-                System.out.println("--- ALL TEAM DETAILS ---");
+                System.out.println(" ALL TEAM DETAILS ");
                 for (TeamRecords t : teamList) {
                     System.out.println(t);
                 }
@@ -100,15 +104,64 @@ public class Main {
                     System.out.println(t.getTeamName());
                 }
             }
+            if(choice == 5)
+            {
+                System.out.println("TEAMS SORTED BY HIGHEST WIN RATE");
+                    Collections.sort(teamList, new Comparator<TeamRecords>() {
 
+                    @Override
+                    public int compare(TeamRecords t1, TeamRecords t2) 
+                    {
+                        return Double.compare(t2.getWinRate(), t1.getWinRate());
+
+            }
+        });
+        for(TeamRecords t : teamList)
+        {
+            System.out.println(t.getTeamName() + " - Win Rate: " + t.getWinRate());
+        }
+    }
+    if(choice ==6)
+    {
+        System.out.println(" TEAMS SORTED BY FOUNDED DATE OLDEST TO NEWEST ");
+    Collections.sort(teamList, (t1, t2) ->
+        t1.getFoundedDate().compareTo(t2.getFoundedDate())
+    );
+
+    for (TeamRecords t : teamList) {
+        System.out.println(t.getTeamName() + " - Founded: " + t.getFoundedDate());
+    }
+}
+            if(choice==7)
+            {
+               
+                System.out.print("ENTER TEAM NAME TO SEARCH: ");
+                input.nextLine(); 
+
+    String searchName = input.nextLine();
+    boolean found = false;
+    for (TeamRecords t : teamList) {
+        if (t.getTeamName().equalsIgnoreCase(searchName)) {
+            System.out.println("Team found: " + t);
+            found = true;
+            }
+
+        }
+            if (!found) 
+            {
+        System.out.println("No team found with that name.");
+    }
+}
             if (choice == 0) {
                 System.out.println("Exiting...");
                 break;
             }
 
-            if (choice < 0 || choice > 4) {
+            if (choice < 0 || choice > 7) {
                 System.out.println("Invalid choice, try again.");
             }
         }
     }
+}
+
 }

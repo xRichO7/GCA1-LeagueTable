@@ -1,1 +1,1 @@
-# GCA1-LeagueTable
+With our project we've designed a league table that stores each into an object we call TeamRecords, this allows the user to then interact with the main data which holds all of the details of the teams name, league, match played, their win rates, the founding date and their last match played. By setting up simple getters, setters and reutrning statements we assure an effective league table. Essentially this helps us then to keep a well organised table that can be sorted, search and also displayed by a simple output from the user in the menu system. 

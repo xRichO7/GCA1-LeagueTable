@@ -26,6 +26,8 @@ public class TeamRecords implements Comparable<TeamRecords> {
         setSponsored(sponsored);
         setFoundedDate(foundedDate);
         setLastMatchDateTime(lastMatchDateTime);
+
+      
     }
 
     public TeamRecords() { }
@@ -109,6 +111,17 @@ public class TeamRecords implements Comparable<TeamRecords> {
     @Override
     public int compareTo(TeamRecords other) {
         return this.teamName.compareToIgnoreCase(other.teamName);
+    }
+
+     //To help calculate wins
+    public int calculateWins()
+    {
+return(int) Math.round(matchesPlayed*winRate);
+    }
+
+    public int calculateLosses()
+    {
+       return matchesPlayed - calculateWins();
     }
 
     @Override

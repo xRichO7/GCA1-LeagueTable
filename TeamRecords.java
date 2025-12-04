@@ -17,7 +17,8 @@ public class TeamRecords implements Comparable<TeamRecords> {
                        double winRate,
                        boolean sponsored,
                        LocalDate foundedDate,
-                       LocalDateTime lastMatchDateTime) {
+                       LocalDateTime lastMatchDateTime) 
+                       {
 
         setTeamName(teamName);
         setLeague(league);
@@ -32,7 +33,8 @@ public class TeamRecords implements Comparable<TeamRecords> {
 
     public TeamRecords() { }
 
-    public String getTeamName() {
+    public String getTeamName() 
+    {
         return teamName;
     }
 
@@ -40,27 +42,33 @@ public class TeamRecords implements Comparable<TeamRecords> {
         return league;
     }
 
-    public int getMatchesPlayed() {
+    public int getMatchesPlayed() 
+    {
         return matchesPlayed;
     }
 
-    public double getWinRate() {
+    public double getWinRate() 
+    {
         return winRate;
     }
 
-    public boolean isSponsored() {
+    public boolean isSponsored() 
+    {
         return sponsored;
     }
 
-    public LocalDate getFoundedDate() {
+    public LocalDate getFoundedDate() 
+    {
         return foundedDate;
     }
 
-    public LocalDateTime getLastMatchDateTime() {
+    public LocalDateTime getLastMatchDateTime() 
+    {
         return lastMatchDateTime;
     }
 
-    public void setTeamName(String teamName) {
+    public void setTeamName(String teamName)
+     {
         String value = teamName == null ? "" : teamName.trim();
         if (value.length() == 0) {
             throw new IllegalArgumentException("teamName cannot be blank");
@@ -114,16 +122,32 @@ public class TeamRecords implements Comparable<TeamRecords> {
     }
 
      //To help calculate wins
-    public int calculateWins()
-    {
-return(int) Math.round(matchesPlayed*winRate);
+     public int getWins() 
+     {
+        return (int) Math.round(matchesPlayed * winRate);
     }
 
-    public int calculateLosses()
+    public int getLosses()
     {
-       return matchesPlayed - calculateWins();
+          return matchesPlayed - getWins();
     }
+    public int getAge() 
+    {
 
+        return LocalDate.now().getYear() - foundedDate.getYear();
+
+    }
+       public boolean isOldTeam()
+        {
+        return getAge() > 100;
+    }
+       public String getWinPercent() 
+       {
+
+      return (winRate * 100) + "%";
+
+       }
+    
     @Override
     public String toString() {
         return "TeamRecords{" +

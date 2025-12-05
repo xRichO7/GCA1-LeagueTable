@@ -6,11 +6,17 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Scanner;
 import java.util.Comparator;
+import java.util.HashMap;
+
 
 public class Main {
     public static void main(String[] args) throws Exception {
 
         ArrayList<TeamRecords> teamList = new ArrayList<>();
+
+        
+        HashMap<String, TeamRecords> fastSearch = new HashMap<>();
+        
 
         Scanner fileScanner = new Scanner(new File("TeamRecord.csv"));
 
@@ -48,6 +54,7 @@ public class Main {
                 );
 
                 teamList.add(team);
+                fastSearch.put(teamName.toLowerCase(), team);
                 successful++;
                 count++;
           } catch (Exception e) {

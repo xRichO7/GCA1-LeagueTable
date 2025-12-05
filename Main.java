@@ -15,7 +15,7 @@ public class Main {
         ArrayList<TeamRecords> teamList = new ArrayList<>();
 
         
-        HashMap<String, TeamRecords> fastSearch = new HashMap<>();
+        HashMap<String, TeamRecords> fastLookup = new HashMap<>();
         
 
         Scanner fileScanner = new Scanner(new File("TeamRecord.csv"));
@@ -54,7 +54,7 @@ public class Main {
                 );
 
                 teamList.add(team);
-                fastSearch.put(teamName.toLowerCase(), team);
+                fastLookup.put(teamName.toLowerCase(), team);
                 successful++;
                 count++;
           } catch (Exception e) {
@@ -70,6 +70,8 @@ public class Main {
         System.out.println("Successfully loaded: " + successful);
         System.out.println("Failed to load: " + failed);
         System.out.println("Total teams in list: " + teamList.size());
+
+             System.out.println("Teams in HashMap: " + fastLookup.size());
      
 
         System.out.println("Teams loaded: " + teamList.size());
@@ -92,6 +94,7 @@ public class Main {
             System.out.println("5. Sort teams by highest win rate");
             System.out.println("6. Sort teams by founding date");
             System.out.println("7. Search team name");
+            System.out.println("8. Search team name with HashMap");
             System.out.println("0. Exit");
             System.out.print("Enter choice: ");
 
@@ -171,13 +174,27 @@ public class Main {
                     System.out.println("No team found with that name.");
                 }
             }
+              if (choice == 8) {
+                System.out.print("Enter Team Name: ");
+                input.nextLine();
+                String name = input.nextLine().toLowerCase();
+                
+                TeamRecords team = fastLookup.get(name);
+                if (team != null) 
+                    {
+                    System.out.println("Found: " + team);
+                } else 
+                    {
+                    System.out.println("Team not found.");
+                }
+            }
 
             if (choice == 0) {
                 System.out.println("Exiting...");
                 break;
             }
 
-            if (choice < 0 || choice > 7) {
+            if (choice < 0 || choice > 8) {
                 System.out.println("Invalid choice, try again.");
             }
         }

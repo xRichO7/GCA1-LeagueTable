@@ -147,6 +147,19 @@ public class TeamRecords implements Comparable<TeamRecords> {
       return (winRate * 100) + "%";
 
        }
+        @Override
+    public boolean equals(Object obj) {
+        if (obj == null) return false;
+        if (!(obj instanceof TeamRecords)) return false;
+        
+        TeamRecords other = (TeamRecords) obj;
+        return this.teamName.equalsIgnoreCase(other.teamName);
+    }
+    
+    @Override
+    public int hashCode() {
+        return teamName.toLowerCase().hashCode();
+    }
     
     @Override
     public String toString() {
@@ -161,3 +174,4 @@ public class TeamRecords implements Comparable<TeamRecords> {
                 '}';
     }
 }
+

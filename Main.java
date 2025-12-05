@@ -7,6 +7,7 @@ import java.util.Collections;
 import java.util.Scanner;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 
 
 public class Main {
@@ -16,6 +17,7 @@ public class Main {
 
         
         HashMap<String, TeamRecords> fastLookup = new HashMap<>();
+          HashSet<String> leagueSet = new HashSet<>();
         
 
         Scanner fileScanner = new Scanner(new File("TeamRecord.csv"));
@@ -55,6 +57,7 @@ public class Main {
 
                 teamList.add(team);
                 fastLookup.put(teamName.toLowerCase(), team);
+                  leagueSet.add(league);
                 successful++;
                 count++;
           } catch (Exception e) {
@@ -72,6 +75,7 @@ public class Main {
         System.out.println("Total teams in list: " + teamList.size());
 
              System.out.println("Teams in HashMap: " + fastLookup.size());
+             System.out.println("Unique leagues: " + leagueSet.size());
      
 
         System.out.println("Teams loaded: " + teamList.size());
@@ -95,6 +99,7 @@ public class Main {
             System.out.println("6. Sort teams by founding date");
             System.out.println("7. Search team name");
             System.out.println("8. Search team name with HashMap");
+            System.out.println("9. Show all unique leagues");
             System.out.println("0. Exit");
             System.out.print("Enter choice: ");
 
@@ -175,7 +180,7 @@ public class Main {
                 }
             }
               if (choice == 8) {
-                System.out.print("Enter Team Name: ");
+                System.out.print("ENTER TEAM NAME: ");
                 input.nextLine();
                 String name = input.nextLine().toLowerCase();
                 
@@ -189,12 +194,21 @@ public class Main {
                 }
             }
 
+            if (choice == 9) 
+                {
+    System.out.println("UNIQUE LEAGUES FOUND:");
+    for (String league : leagueSet) 
+        {
+        System.out.println("- " + league);
+      }
+}
+
             if (choice == 0) {
                 System.out.println("Exiting...");
                 break;
             }
 
-            if (choice < 0 || choice > 8) {
+            if (choice < 0 || choice > 9) {
                 System.out.println("Invalid choice, try again.");
             }
         }

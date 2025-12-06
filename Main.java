@@ -1,20 +1,26 @@
 import java.io.File;
+import java.io.PrintWriter;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Scanner;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
+
 
 public class Main {
     public static void main(String[] args) throws Exception {
 
         ArrayList<TeamRecords> teamList = new ArrayList<>();
-        HashSet<TeamRecords> teamSet = new HashSet<>();
+
+        
+        HashMap<String, TeamRecords> fastLookup = new HashMap<>();
+          HashSet<String> leagueSet = new HashSet<>();
+        
 
         Scanner fileScanner = new Scanner(new File("TeamRecord.csv"));
-
 
         if (fileScanner.hasNextLine()) {
             fileScanner.nextLine();
@@ -22,38 +28,55 @@ public class Main {
 
         fileScanner.useDelimiter("[,\n\r]+");
 
-        int count = 0;
+                  int count = 0;
+                 int successful = 0;
+                  int failed = 0;
+   
+        while (fileScanner.hasNext() && count < 1000) {
+            try {
+                String teamName = fileScanner.next();
+                String league = fileScanner.next();
+                int matchesPlayed = fileScanner.nextInt();
+                double winRate = fileScanner.nextDouble();
+                boolean sponsored = fileScanner.nextBoolean();
+                String foundedDateText = fileScanner.next();
+                String lastMatchDateTimeText = fileScanner.next();
 
-        while (fileScanner.hasNext() && count < 10) {
+                LocalDate foundedDate = LocalDate.parse(foundedDateText);
+                LocalDateTime lastMatchDateTime = LocalDateTime.parse(lastMatchDateTimeText);
 
-            String teamName = fileScanner.next();
-            String league = fileScanner.next();
-            int matchesPlayed = fileScanner.nextInt();
-            double winRate = fileScanner.nextDouble();
-            boolean sponsored = fileScanner.nextBoolean();
-            String foundedDateText = fileScanner.next();
-            String lastMatchDateTimeText = fileScanner.next();
+                TeamRecords team = new TeamRecords(
+                        teamName,
+                        league,
+                        matchesPlayed,
+                        winRate,
+                        sponsored,
+                        foundedDate,
+                        lastMatchDateTime
+                );
 
-            LocalDate foundedDate = LocalDate.parse(foundedDateText);
-            LocalDateTime lastMatchDateTime = LocalDateTime.parse(lastMatchDateTimeText);
-
-            TeamRecords team = new TeamRecords(
-                    teamName,
-                    league,
-                    matchesPlayed,
-                    winRate,
-                    sponsored,
-                    foundedDate,
-                    lastMatchDateTime
-            );
-
-            if (!teamSet.add(team)) {
-                System.out.println("Duplicate found: " + team.getTeamName());
-            } else {
                 teamList.add(team);
+                fastLookup.put(teamName.toLowerCase(), team);
+                  leagueSet.add(league);
+                successful++;
                 count++;
+          } catch (Exception e) {
+                System.out.println("Skipping bad row due to error.");
+                failed++;
+                if (fileScanner.hasNextLine()) {
+                    fileScanner.nextLine(); 
+                }
             }
         }
+
+        System.out.println("=== LOADING REPORT ===");
+        System.out.println("Successfully loaded: " + successful);
+        System.out.println("Failed to load: " + failed);
+        System.out.println("Total teams in list: " + teamList.size());
+
+             System.out.println("Teams in HashMap: " + fastLookup.size());
+             System.out.println("Unique leagues: " + leagueSet.size());
+     
 
         System.out.println("Teams loaded: " + teamList.size());
         System.out.println("First few teams:");
@@ -75,20 +98,22 @@ public class Main {
             System.out.println("5. Sort teams by highest win rate");
             System.out.println("6. Sort teams by founding date");
             System.out.println("7. Search team name");
+            System.out.println("8. Search team name with HashMap");
+            System.out.println("9. Show all unique leagues");
             System.out.println("0. Exit");
             System.out.print("Enter choice: ");
 
             choice = input.nextInt();
 
             if (choice == 1) {
-                System.out.println("--- ALL TEAMS ---");
+                System.out.println("ALL TEAMS");
                 for (TeamRecords t : teamList) {
                     System.out.println(t.getTeamName());
                 }
             }
 
             if (choice == 2) {
-                System.out.println(" TEAMS WITH WIN RATE > 0.5 ");
+                System.out.println("TEAMS WITH WIN RATE > 0.5");
                 for (TeamRecords t : teamList) {
                     if (t.getWinRate() > 0.5) {
                         System.out.println(t.getTeamName());
@@ -97,76 +122,95 @@ public class Main {
             }
 
             if (choice == 3) {
-                System.out.println(" ALL TEAM DETAILS ");
+                System.out.println("ALL TEAM DETAILS");
                 for (TeamRecords t : teamList) {
                     System.out.println(t);
                 }
             }
-            if (choice ==4)
-            {
+
+            if (choice == 4) {
                 System.out.println("TEAMS SORTED ALPHABETICALLY");
-                 Collections.sort(teamList); 
+                Collections.sort(teamList);
                 for (TeamRecords t : teamList) {
                     System.out.println(t.getTeamName());
                 }
             }
-            if(choice == 5)
-            {
+
+            if (choice == 5) {
                 System.out.println("TEAMS SORTED BY HIGHEST WIN RATE");
-                    Collections.sort(teamList, new Comparator<TeamRecords>() {
-
+                Collections.sort(teamList, new Comparator<TeamRecords>() {
                     @Override
-                    public int compare(TeamRecords t1, TeamRecords t2) 
-                    {
+                    public int compare(TeamRecords t1, TeamRecords t2) {
                         return Double.compare(t2.getWinRate(), t1.getWinRate());
+                    }
+                });
 
+                for (TeamRecords t : teamList) {
+                    System.out.println(t.getTeamName() + " - Win Rate: " + t.getWinRate());
+                }
             }
-        });
-        for(TeamRecords t : teamList)
-        {
-            System.out.println(t.getTeamName() + " - Win Rate: " + t.getWinRate());
-        }
-    }
-    if(choice ==6)
-    {
-        System.out.println(" TEAMS SORTED BY FOUNDED DATE OLDEST TO NEWEST ");
-    Collections.sort(teamList, (t1, t2) ->
-        t1.getFoundedDate().compareTo(t2.getFoundedDate())
-    );
 
-    for (TeamRecords t : teamList) {
-        System.out.println(t.getTeamName() + " - Founded: " + t.getFoundedDate());
-    }
-}
-            if(choice==7)
-            {
-               
+            if (choice == 6) {
+                System.out.println("TEAMS SORTED BY FOUNDED DATE");
+                Collections.sort(teamList, (t1, t2) ->
+                        t1.getFoundedDate().compareTo(t2.getFoundedDate())
+                );
+
+                for (TeamRecords t : teamList) {
+                    System.out.println(t.getTeamName() + " - Founded: " + t.getFoundedDate());
+                }
+            }
+
+            if (choice == 7) {
                 System.out.print("ENTER TEAM NAME TO SEARCH: ");
-                input.nextLine(); 
+                input.nextLine();
 
-    String searchName = input.nextLine();
-    boolean found = false;
-    for (TeamRecords t : teamList) {
-        if (t.getTeamName().equalsIgnoreCase(searchName)) {
-            System.out.println("Team found: " + t);
-            found = true;
+                String searchName = input.nextLine();
+                boolean found = false;
+
+                for (TeamRecords t : teamList) {
+                    if (t.getTeamName().equalsIgnoreCase(searchName)) {
+                        System.out.println("Team found: " + t);
+                        found = true;
+                    }
+                }
+
+                if (!found) {
+                    System.out.println("No team found with that name.");
+                }
+            }
+              if (choice == 8) {
+                System.out.print("ENTER TEAM NAME: ");
+                input.nextLine();
+                String name = input.nextLine().toLowerCase();
+                
+                TeamRecords team = fastLookup.get(name);
+                if (team != null) 
+                    {
+                    System.out.println("Found: " + team);
+                } else 
+                    {
+                    System.out.println("Team not found.");
+                }
             }
 
-        }
-            if (!found) 
-            {
-        System.out.println("No team found with that name.");
-    }
+            if (choice == 9) 
+                {
+    System.out.println("UNIQUE LEAGUES FOUND:");
+    for (String league : leagueSet) 
+        {
+        System.out.println("- " + league);
+      }
 }
+
             if (choice == 0) {
                 System.out.println("Exiting...");
                 break;
             }
 
-            if (choice < 0 || choice > 7) {
+            if (choice < 0 || choice > 9) {
                 System.out.println("Invalid choice, try again.");
             }
         }
     }
 }
-

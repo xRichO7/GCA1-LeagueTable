@@ -18,8 +18,8 @@ public class TeamRecords implements Comparable<TeamRecords> {
                        double winRate,
                        boolean sponsored,
                        LocalDate foundedDate,
-                       LocalDateTime lastMatchDateTime) {
-
+                       LocalDateTime lastMatchDateTime) 
+    {
         setTeamName(teamName);
         setLeague(league);
         setMatchesPlayed(matchesPlayed);
@@ -31,7 +31,8 @@ public class TeamRecords implements Comparable<TeamRecords> {
 
     public TeamRecords() { }
 
-    public String getTeamName() {
+    public String getTeamName() 
+    {
         return teamName;
     }
 
@@ -39,27 +40,33 @@ public class TeamRecords implements Comparable<TeamRecords> {
         return league;
     }
 
-    public int getMatchesPlayed() {
+    public int getMatchesPlayed() 
+    {
         return matchesPlayed;
     }
 
-    public double getWinRate() {
+    public double getWinRate() 
+    {
         return winRate;
     }
 
-    public boolean isSponsored() {
+    public boolean isSponsored() 
+    {
         return sponsored;
     }
 
-    public LocalDate getFoundedDate() {
+    public LocalDate getFoundedDate() 
+    {
         return foundedDate;
     }
 
-    public LocalDateTime getLastMatchDateTime() {
+    public LocalDateTime getLastMatchDateTime() 
+    {
         return lastMatchDateTime;
     }
 
-    public void setTeamName(String teamName) {
+    public void setTeamName(String teamName)
+    {
         String value = teamName == null ? "" : teamName.trim();
         if (value.length() == 0) {
             throw new IllegalArgumentException("teamName cannot be blank");
@@ -112,6 +119,48 @@ public class TeamRecords implements Comparable<TeamRecords> {
         return this.teamName.compareToIgnoreCase(other.teamName);
     }
 
+    //Helper Methods
+    public int getWins() 
+    {
+        return (int) Math.round(matchesPlayed * winRate);
+    }
+
+    public int getLosses()
+    {
+        return matchesPlayed - getWins();
+    }
+    
+    public int getAge() 
+    {
+        return LocalDate.now().getYear() - foundedDate.getYear();
+    }
+    
+    public boolean isOldTeam()
+    {
+        return getAge() > 100;
+    }
+    
+    public String getWinPercent() 
+    {
+        return (winRate * 100) + "%";
+    }
+    
+    
+    //Equals and hashCode fixed so Arsenal in different leagues is still the same team
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        
+        TeamRecords other = (TeamRecords) obj;
+        return teamName.equalsIgnoreCase(other.teamName);
+    }
+    
+    @Override
+    public int hashCode() {
+        return Objects.hash(teamName.toLowerCase());
+    }
+    
     @Override
     public String toString() {
         return "TeamRecords{" +
@@ -123,18 +172,5 @@ public class TeamRecords implements Comparable<TeamRecords> {
                 ", foundedDate=" + foundedDate +
                 ", lastMatchDateTime=" + lastMatchDateTime +
                 '}';
-    }
-
-    //Stage 2 - Hashcode and Equals
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        TeamRecords that = (TeamRecords) o;
-        return Objects.equals(teamName, that.teamName) && Objects.equals(league, that.league);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(teamName, league);
     }
 }

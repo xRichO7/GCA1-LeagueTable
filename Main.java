@@ -101,6 +101,7 @@ public class Main {
             System.out.println("8. Search team name with HashMap");
             System.out.println("9. Show all unique leagues");
             System.out.println("10. Top 5 teams by win rate");
+            System.out.println("11. Teams founded between two years");
             System.out.println("0. Exit");
             System.out.print("Enter choice: ");
 
@@ -211,6 +212,23 @@ public class Main {
                 for (int i = 0; i < 5 && i < teamList.size(); i++) {
                     TeamRecords t = teamList.get(i);
                     System.out.println((i+1) + ". " + t.getTeamName() + " - " + t.getWinRate());
+                }
+            }
+
+            if (choice == 11) {
+                System.out.print("Enter start year: ");
+                int start = input.nextInt();
+
+                System.out.print("Enter end year: ");
+                int end = input.nextInt();
+
+                System.out.println("TEAMS FOUNDED BETWEEN " + start + " AND " + end);
+
+                for (TeamRecords t : teamList) {
+                    int year = t.getFoundedDate().getYear();
+                    if (year >= start && year <= end) {
+                        System.out.println(t.getTeamName() + " - " + year);
+                    }
                 }
             }
 

@@ -100,6 +100,7 @@ public class Main {
             System.out.println("7. Search team name");
             System.out.println("8. Search team name with HashMap");
             System.out.println("9. Show all unique leagues");
+            System.out.println("10. Top 5 teams by win rate");
             System.out.println("0. Exit");
             System.out.print("Enter choice: ");
 
@@ -202,13 +203,23 @@ public class Main {
         System.out.println("- " + league);
       }
 }
+             if (choice == 10) {
+                System.out.println("TOP 5 TEAMS BY WIN RATE");
+
+                teamList.sort((a, b) -> Double.compare(b.getWinRate(), a.getWinRate()));
+
+                for (int i = 0; i < 5 && i < teamList.size(); i++) {
+                    TeamRecords t = teamList.get(i);
+                    System.out.println((i+1) + ". " + t.getTeamName() + " - " + t.getWinRate());
+                }
+            }
 
             if (choice == 0) {
                 System.out.println("Exiting...");
                 break;
             }
 
-            if (choice < 0 || choice > 9) {
+            if (choice < 0 || choice > 10) {
                 System.out.println("Invalid choice, try again.");
             }
         }

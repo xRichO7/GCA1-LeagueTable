@@ -51,6 +51,8 @@ Crucial to prevent crashes later due to a NullPointExceptions
 errors later when methods like getAge() for example attempt to access fields
 ![img_3.png](img_3.png)
 
+# Reflections
+This project was a very good project for improving our understanding and skills with object oriented programming. We now have a much better understanding of why equals() and hashCode() matter when we seen the HashSet adding duplicates without the equals() and hashCode() it made a lot of things click for us. File handling was a little harder than we expected it to be and it actually took a while for us to get it working because Java was not looking in the right places for the CSV file but the fix was not as hard as we were expecting it to be which was very good. Commiting to the github taught us how to talk better and we also made sure to always push to the github after every change so we would never be in the dark on what was going on with our project. Our menu went through a couple of redesigns and changes until it felt perfect. There was small moments of miscommunication with work and accidentally getting rid of someone's work but this taught us how we really needed to rely and approve on our communication. Main takeaways from this project: test early and make sure everything works before moving on, commit to the repo, communication can prevent so many issues and the user experience matters a lot no matter the app or project.  
 
 # Contributions
 We split this evenly as best we could. Daniel focused primarily on equals() and hashCode() methods in TeamRecords,
@@ -80,6 +82,7 @@ URL: https://www.geeksforgeeks.org/java/equals-hashcode-methods-java/ (Accessed 
 | CSV Export | Y | |
 | Testing (JUnit + Coverage) | Y | |
 | Defensive Coding | Y | |
+
 
 
 

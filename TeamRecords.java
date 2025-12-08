@@ -145,8 +145,7 @@ public class TeamRecords implements Comparable<TeamRecords> {
         return (winRate * 100) + "%";
     }
     
-    
-    //Equals and hashCode fixed so Arsenal in different leagues is still the same team
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
@@ -174,3 +173,4 @@ public class TeamRecords implements Comparable<TeamRecords> {
                 '}';
     }
 }
+

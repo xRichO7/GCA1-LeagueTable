@@ -62,16 +62,16 @@ URL:https://www.baeldung.com/java-objects-hash-vs-objects-hashcode (Accessed Dec
 (2025)equals() and hashCode() methods in Java 
 URL: https://www.geeksforgeeks.org/java/equals-hashcode-methods-java/ (Accessed December 3rd, 2025)
 
-<h2>Implementation Matrix</h2>
-Component	                        Implemented?	                    Notes
-Extended Dataset (1000 rows)		    Y
-Entity Enhancements		                Y                               
-Collections & Lookup		            Y
-Equality & Hashing		                Y
-Advanced Queries		                Y
-CSV Export		                        Y
-Testing (JUnit + Coverage)		        Y
-Defensive Coding                        Y
+<h2>Component,Implemented</h2>,Notes
+Extended Dataset (1000 rows),Y,
+Entity Enhancements,Y,
+Collections & Lookup,Y,
+Equality & Hashing,Y,
+Advanced Queries,Y,
+CSV Export,Y,
+Testing (JUnit + Coverage),Y,
+Defensive Coding,Y,
+
 
 
 

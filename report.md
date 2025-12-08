@@ -18,14 +18,7 @@ This ensures that even if the CSV file contains repeated rows (in my case, 1000 
 the HashSet prevents duplicates from being added more than once.
 
 # Testing Summary
-Our testing first focused on data integrity, we used testDuplicateTeams method, which validated the equals()
-and hashCode() methods. Which was essential for the Hashset to correctly
-identify if two Teams were identical based on their identifiers (teamName and League)
-Our next test on utility methods like getWins() amd getLosses(), ensuring the accuracy of the data
-Additionally sorting by name, win rate and founding date.
-Defensive coding was validated by testValidation_ThrowsExceptions. This set of tests confirms that setters and constructors
-correctly throw an IllegalArgumentException when processing invalid input, which includes cases such as negative matches 
-played or null/blank field values. This helps maintain the TeamRecords overall stability 
+Our testing focused on three key areas. Our intial tests focuseed primarily on data integrity, using methods such as testDuplicateTeams to validate that the equals() and hashCode() methods worked as attended which was necessary for ashset to identify identical Teams objects. We later then went onto test methods such as getWins() and getLosses() to ensure it was mathematically accurate. Then we had testValidation_ThrowExceptions, which helped cofnfirm that all setters and constructors correctly enforced data constraints by throwing an IIlegalArgumentException wherever possible when processing invalid inputs.
 
 # Defensive Coding
 
@@ -38,7 +31,7 @@ played or null/blank field values. This helps maintain the TeamRecords overall s
 ![img_3.png](images/img_3.png)
 
 Here we have examples of defensive coding throughout our project to ensure data integrity 
-and to prevent crashes by validating inputs at the point of entry. Here in our first example is setTeamName, which uses a ternary operator to handle a null input by converting it into an empty string allowing for value.length() == 0 to validate against both null and blank strings before throwing an IllegalArguementException which helps maintain our equals() and hashcode(). Second example we have setMatchesPlayed which ensures that the matches played aren't negative, preventing logic errors, while then in our third example setWinRate validates that the value is mathematically correct, lying between 0.0 and 1.0, keeping our data consistent> For our identifier fields as in our example setFoundDate, a simple null check is perfromed to guarantee the feld is never missing, which guards against possible NullPointerException errors that could crash the application later when accessing the objects properties.
+and to prevent crashes by validating inputs at the point of entry. Here in our first example is our setTeamName, which uses a ternary operator to handle a null input by converting it into an empty string allowing for value.length() == 0 to validate against both null and blank strings before throwing an IllegalArguementException which helps maintain our equals() and hashcode(). Second example we have setMatchesPlayed which ensures that the matches played aren't negative, preventing logic errors, similar to our third example setWinRate validates that the value is mathematically correct, , lying between 0.0 and 1.0, keeping our data consistent and our logic is sound. For our identifier fields as in our example setFoundDate, a simple null check is perfromed to guarantee the feld is never missing, which guards against possible NullPointerException errors that could crash the application later when accessing the objects properties.
 
 # Reflections
 This project was a very good project for improving our understanding and skills with object oriented programming. We now have a much better understanding of why equals() and hashCode() matter when we seen the HashSet adding duplicates without the equals() and hashCode() it made a lot of things click for us. File handling was a little harder than we expected it to be and it actually took a while for us to get it working because Java was not looking in the right places for the CSV file but the fix was not as hard as we were expecting it to be which was very good. Commiting to the github taught us how to talk better and we also made sure to always push to the github after every change so we would never be in the dark on what was going on with our project. Our menu went through a couple of redesigns and changes until it felt perfect. There was small moments of miscommunication with work and accidentally getting rid of someone's work but this taught us how we really needed to rely and approve on our communication. Main takeaways from this project: test early and make sure everything works before moving on, commit to the repo, communication can prevent so many issues and the user experience matters a lot no matter the app or project.  
@@ -69,6 +62,7 @@ URL: https://www.geeksforgeeks.org/java/equals-hashcode-methods-java/ (Accessed 
 | CSV Export | Y | |
 | Testing (JUnit + Coverage) | Y | |
 | Defensive Coding | Y | |
+
 
 
 

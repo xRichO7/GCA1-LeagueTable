@@ -1,5 +1,6 @@
 import java.io.File;
 import java.io.FileWriter;
+import java.sql.SQLOutput;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -108,14 +109,21 @@ public class Main {
 
             choice = getValidChoice(input);
 
-            if (choice == 1) {
-                System.out.println("ALL TEAMS");
-                for (TeamRecords t : teamList) {
-                    System.out.println(t.getTeamName());
-                }
-                System.out.println("Press ENTER to continue");
-                input.nextLine();
-            }
+           if (choice == 1){
+               System.out.println("ALL TEAMS");
+
+               System.out.println("How many teams to display?");
+               int numTeams = input.nextInt();
+               input.nextLine();
+
+               numTeams = Math.min(numTeams, teamList.size());
+
+               for(int i = 0; i< numTeams; i++){
+                   System.out.println(teamList.get(i).getTeamName());
+               }
+               System.out.println("Press ENTER to continue");
+               input.nextLine();
+           }
 
             if (choice == 2) {
                 System.out.println("TEAMS WITH WIN RATE > 0.5");

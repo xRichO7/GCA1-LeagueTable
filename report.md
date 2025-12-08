@@ -29,26 +29,12 @@ played or null/blank field values. This helps maintain the TeamRecords overall s
 
 # Defensive Coding
 
-Checking for Null/Blanks Strings (Team Name)
-Essential for maintaining the contract of equals()
-and hashCode() by ensuring the identifier is never blank/null
 ![img.png](img.png)
 
-
-
-Prevents simple logical errors, such as matches played cannot be
-negative 
 ![img_1.png](img_1.png)
 
-
-Ensures the winrate is mathematically correct (between 0.0 and 1.0),
-keeps it consistent. 
 ![img_2.png](img_2.png)
-Ensures the winrate is mathematically correct (between 0.0 and 1.0),
-keeps it consistent. 
 
-Crucial to prevent crashes later due to a NullPointExceptions 
-errors later when methods like getAge() for example attempt to access fields
 ![img_3.png](img_3.png)
 
 # Reflections
@@ -60,8 +46,6 @@ defining the object's based on teamName and League> We both worked to on
 Defensive Coding, we both played apart in adding input validation across setters
 and constructors. The JUnit was mostly done by me, which help check back our previous methods
 Daniel was then responsible for the Comparator logic.
-
-
 
 
 # Harvard Referencing 
@@ -82,6 +66,7 @@ URL: https://www.geeksforgeeks.org/java/equals-hashcode-methods-java/ (Accessed 
 | CSV Export | Y | |
 | Testing (JUnit + Coverage) | Y | |
 | Defensive Coding | Y | |
+
 
 
 

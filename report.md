@@ -1,5 +1,6 @@
 <h3>
 Student Name: Richie Orji
+  
 Student Name: Daniel Vincent 
 </h3>
 
@@ -40,7 +41,7 @@ negative
 Ensures the winrate is mathematically correct (between 0.0 and 1.0),
 keeps it consistent. 
 
-![img_3.png](img_3.png)
+![img_2.png](img_3.png)
 Crucial to prevent crashes later due to a NullPointExceptions 
 errors later when methods like getAge() for example attempt to access fields
 
@@ -71,5 +72,6 @@ Advanced Queries		                Y
 CSV Export		                        Y
 Testing (JUnit + Coverage)		        Y
 Defensive Coding                        Y
+
 
 

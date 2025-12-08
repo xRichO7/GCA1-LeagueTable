@@ -51,6 +51,9 @@ URL:https://www.baeldung.com/java-objects-hash-vs-objects-hashcode (Accessed Dec
 (2025)equals() and hashCode() methods in Java 
 URL: https://www.geeksforgeeks.org/java/equals-hashcode-methods-java/ (Accessed December 3rd, 2025)
 
+(2025) Writing a CSV file in Java using OpenCSV
+URL: https://www.geeksforgeeks.org/java/writing-a-csv-file-in-java-using-opencsv/ (Accesse December 4th, 2025)
+
 ## 7. Implementation Matrix (Y/N)
 | Component | Implemented? | Notes |
 | :--- | :---: | :--- |
@@ -62,6 +65,7 @@ URL: https://www.geeksforgeeks.org/java/equals-hashcode-methods-java/ (Accessed 
 | CSV Export | Y | |
 | Testing (JUnit + Coverage) | Y | |
 | Defensive Coding | Y | |
+
 
 
 

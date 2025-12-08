@@ -4,7 +4,7 @@ Student Name: Richie Orji
 Student Name: Daniel Vincent 
 </h3>
 
-<h2> Equality & Hashing Rationale </h2>
+# Equality & Hashing Rationale 
 In this project we added equality and hashing, this was added just to make sure duplicate teams
 are not added to the system. The  TeamRecords class overrides both the equals() and the hashCode(),
 this has to happen only because the program uses Hashset to detect any duplicate entries 
@@ -17,7 +17,7 @@ All in all the equality and hashing prevents pointless duplication and keeps con
 This ensures that even if the CSV file contains repeated rows (in my case, 1000 rows based on the same 10 teams), 
 the HashSet prevents duplicates from being added more than once.
 
-<h2>Testing Summary</h2>
+# Testing Summary
 Our testing first focused on data integrity, we used testDuplicateTeams method, which validated the equals()
 and hashCode() methods. Which was essential for the Hashset to correctly
 identify if two Teams were identical based on their identifiers (teamName and League)
@@ -27,7 +27,7 @@ Defensive coding was validated by testValidation_ThrowsExceptions. This set of t
 correctly throw an IllegalArgumentException when processing invalid input, which includes cases such as negative matches 
 played or null/blank field values. This helps maintain the TeamRecords overall stability 
 
-<h2> Defensive Coding </h2>
+# Defensive Coding
 
 Checking for Null/Blanks Strings (Team Name)
 Essential for maintaining the contract of equals()
@@ -52,7 +52,7 @@ errors later when methods like getAge() for example attempt to access fields
 ![img_3.png](img_3.png)
 
 
-<h2>Contributions<h2>
+# Contributions
 We split this evenly as best we could. Daniel focused primarily on equals() and hashCode() methods in TeamRecords,
 defining the object's based on teamName and League> We both worked to on 
 Defensive Coding, we both played apart in adding input validation across setters
@@ -62,23 +62,25 @@ Daniel was then responsible for the Comparator logic.
 
 
 
-<h2>Harvard Referencing </h2>
+# Harvard Referencing 
 Baeldung (2021) Java Objects.hash() vs Objects.hashCode()
 URL:https://www.baeldung.com/java-objects-hash-vs-objects-hashcode (Accessed December 3rd, 2025)
 
 (2025)equals() and hashCode() methods in Java 
 URL: https://www.geeksforgeeks.org/java/equals-hashcode-methods-java/ (Accessed December 3rd, 2025)
 
-<h2>Implementation Matrix</h2>
-Component	                        Implemented?	                    Notes
-Extended Dataset (1000 rows)		    Y
-Entity Enhancements		              Y                               
-Collections & Lookup		            Y
-Equality & Hashing		              Y
-Advanced Queries		                Y
-CSV Export		                      Y
-Testing (JUnit + Coverage)		      Y
-Defensive Coding                    Y
+## 7. Implementation Matrix (Y/N)
+| Component | Implemented? | Notes |
+| :--- | :---: | :--- |
+| Extended Dataset (1000 rows) | Y | |
+| Entity Enhancements | Y | |
+| Collections & Lookup | Y | |
+| Equality & Hashing | Y | |
+| Advanced Queries | Y | |
+| CSV Export | Y | |
+| Testing (JUnit + Coverage) | Y | |
+| Defensive Coding | Y | |
+
 
 
 

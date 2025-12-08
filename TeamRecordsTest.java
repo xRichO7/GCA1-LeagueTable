@@ -33,7 +33,7 @@ public class TeamRecordsTest {
         list.add(t2);
         list.add(t3);
 
-        Collections.sort(list); // uses compareTo (teamName)
+        Collections.sort(list); 
 
         assertEquals("Arsenal", list.get(0).getTeamName());
         assertEquals("Brentford", list.get(1).getTeamName());
@@ -96,3 +96,28 @@ public class TeamRecordsTest {
         assertTrue(text.contains("Premier"));
     }
 }
+
+
+ @Test
+    void testDuplicateTeams() {
+        TeamRecords a1 = new TeamRecords(
+                "Arsenal", "Premier", 10, 0.70, true,
+                LocalDate.of(1886, 12, 1),
+                LocalDateTime.of(2024, 1, 1, 12, 0)
+        );
+
+        TeamRecords a2 = new TeamRecords(
+                "Arsenal", "Championship", 15, 0.40, false,
+                LocalDate.of(1900, 5, 5),
+                LocalDateTime.of(2024, 2, 1, 12, 0)
+        );
+
+        assertEquals(a1, a2);
+        assertEquals(a1.hashCode(), a2.hashCode());
+
+
+        assertNotEquals(t1, t2);
+        assertNotEquals(null, t1);
+        assertNotEquals(new Object(), t1);
+    }
+

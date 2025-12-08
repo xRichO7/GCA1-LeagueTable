@@ -1,5 +1,5 @@
 import java.io.File;
-import java.io.PrintWriter;
+import java.io.FileWriter;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -8,6 +8,7 @@ import java.util.Scanner;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.InputMismatchException;
 
 
 public class Main {
@@ -15,10 +16,10 @@ public class Main {
 
         ArrayList<TeamRecords> teamList = new ArrayList<>();
 
-        
+
         HashMap<String, TeamRecords> fastLookup = new HashMap<>();
-          HashSet<String> leagueSet = new HashSet<>();
-        
+        HashSet<String> leagueSet = new HashSet<>();
+
 
         Scanner fileScanner = new Scanner(new File("TeamRecord.csv"));
 
@@ -28,10 +29,10 @@ public class Main {
 
         fileScanner.useDelimiter("[,\n\r]+");
 
-                  int count = 0;
-                 int successful = 0;
-                  int failed = 0;
-   
+        int count = 0;
+        int successful = 0;
+        int failed = 0;
+
         while (fileScanner.hasNext() && count < 1000) {
             try {
                 String teamName = fileScanner.next();
@@ -57,14 +58,14 @@ public class Main {
 
                 teamList.add(team);
                 fastLookup.put(teamName.toLowerCase(), team);
-                  leagueSet.add(league);
+                leagueSet.add(league);
                 successful++;
                 count++;
-          } catch (Exception e) {
+            } catch (Exception e) {
                 System.out.println("Skipping bad row due to error.");
                 failed++;
                 if (fileScanner.hasNextLine()) {
-                    fileScanner.nextLine(); 
+                    fileScanner.nextLine();
                 }
             }
         }
@@ -74,9 +75,9 @@ public class Main {
         System.out.println("Failed to load: " + failed);
         System.out.println("Total teams in list: " + teamList.size());
 
-             System.out.println("Teams in HashMap: " + fastLookup.size());
-             System.out.println("Unique leagues: " + leagueSet.size());
-     
+        System.out.println("Teams in HashMap: " + fastLookup.size());
+        System.out.println("Unique leagues: " + leagueSet.size());
+
 
         System.out.println("Teams loaded: " + teamList.size());
         System.out.println("First few teams:");
@@ -91,6 +92,7 @@ public class Main {
 
             System.out.println();
             System.out.println("=== FOOTBALL MENU ===");
+            System.out.println("0. Quit application");
             System.out.println("1. Display all teams");
             System.out.println("2. Display teams with win rate above 0.5");
             System.out.println("3. Display all details");
@@ -102,16 +104,17 @@ public class Main {
             System.out.println("9. Show all unique leagues");
             System.out.println("10. Top 5 teams by win rate");
             System.out.println("11. Teams founded between two years");
-            System.out.println("0. Exit");
-            System.out.print("Enter choice: ");
+            System.out.println("12. Export file");
 
-            choice = input.nextInt();
+            choice = getValidChoice(input);
 
             if (choice == 1) {
                 System.out.println("ALL TEAMS");
                 for (TeamRecords t : teamList) {
                     System.out.println(t.getTeamName());
                 }
+                System.out.println("Press ENTER to continue");
+                input.nextLine();
             }
 
             if (choice == 2) {
@@ -121,13 +124,19 @@ public class Main {
                         System.out.println(t.getTeamName());
                     }
                 }
+                System.out.println("Press ENTER to continue");
+                input.nextLine();
             }
 
             if (choice == 3) {
                 System.out.println("ALL TEAM DETAILS");
                 for (TeamRecords t : teamList) {
                     System.out.println(t);
+                    System.out.println("Press ENTER to continue");
+                    input.nextLine();
                 }
+                System.out.println("Press ENTER to continue");
+                input.nextLine();
             }
 
             if (choice == 4) {
@@ -135,7 +144,11 @@ public class Main {
                 Collections.sort(teamList);
                 for (TeamRecords t : teamList) {
                     System.out.println(t.getTeamName());
+                    System.out.println("Press ENTER to continue");
+                    input.nextLine();
                 }
+                System.out.println("Press ENTER to continue");
+                input.nextLine();
             }
 
             if (choice == 5) {
@@ -161,6 +174,8 @@ public class Main {
                 for (TeamRecords t : teamList) {
                     System.out.println(t.getTeamName() + " - Founded: " + t.getFoundedDate());
                 }
+                System.out.println("Press ENTER to continue");
+                input.nextLine();
             }
 
             if (choice == 7) {
@@ -179,32 +194,35 @@ public class Main {
 
                 if (!found) {
                     System.out.println("No team found with that name.");
+                    System.out.println("Press ENTER to continue");
+                    input.nextLine();
                 }
             }
-              if (choice == 8) {
+            if (choice == 8) {
                 System.out.print("ENTER TEAM NAME: ");
                 input.nextLine();
                 String name = input.nextLine().toLowerCase();
-                
+
                 TeamRecords team = fastLookup.get(name);
-                if (team != null) 
-                    {
+                if (team != null)
+                {
                     System.out.println("Found: " + team);
-                } else 
-                    {
+                } else
+                {
                     System.out.println("Team not found.");
                 }
             }
 
-            if (choice == 9) 
+            if (choice == 9)
+            {
+                System.out.println("UNIQUE LEAGUES FOUND:");
+                for (String league : leagueSet)
                 {
-    System.out.println("UNIQUE LEAGUES FOUND:");
-    for (String league : leagueSet) 
-        {
-        System.out.println("- " + league);
-      }
-}
-             if (choice == 10) {
+                    System.out.println("- " + league);
+                }
+            }
+
+            if (choice == 10) {
                 System.out.println("TOP 5 TEAMS BY WIN RATE");
 
                 teamList.sort((a, b) -> Double.compare(b.getWinRate(), a.getWinRate()));
@@ -216,30 +234,86 @@ public class Main {
             }
 
             if (choice == 11) {
-                System.out.print("Enter start year: ");
-                int start = input.nextInt();
+                try {
+                    System.out.print("Enter start year: ");
+                    int start = input.nextInt();
 
-                System.out.print("Enter end year: ");
-                int end = input.nextInt();
+                    System.out.print("Enter end year: ");
+                    int end = input.nextInt();
+                    input.nextLine();
 
-                System.out.println("TEAMS FOUNDED BETWEEN " + start + " AND " + end);
+                    System.out.println("TEAMS FOUNDED BETWEEN " + start + " AND " + end);
 
-                for (TeamRecords t : teamList) {
-                    int year = t.getFoundedDate().getYear();
-                    if (year >= start && year <= end) {
-                        System.out.println(t.getTeamName() + " - " + year);
+                    for (TeamRecords t : teamList) {
+                        int year = t.getFoundedDate().getYear();
+                        if (year >= start && year <= end) {
+                            System.out.println(t.getTeamName() + " - " + year);
+                        }
                     }
+                } catch (InputMismatchException e) {
+                    System.out.println("Invalid input. Please enter a valid number for the year.");
+                    input.nextLine();
+                }
+            }
+
+            if (choice == 12) {
+                System.out.println("Exporting to export.csv...");
+
+                try (FileWriter fw = new FileWriter("export.csv")) {
+
+                    fw.write("teamName,league,matchesPlayed,winRate,sponsored,foundedDate,lastMatchDateTime\n");
+
+                    for (TeamRecords t : teamList) {
+                        fw.write(
+                                t.getTeamName() + "," +
+                                        t.getLeague() + "," +
+                                        t.getMatchesPlayed() + "," +
+                                        t.getWinRate() + "," +
+                                        t.isSponsored() + "," +
+                                        t.getFoundedDate() + "," +
+                                        t.getLastMatchDateTime() + "\n"
+                        );
+                    }
+
+                    System.out.println("Export complete!");
+                    System.out.println("Press ENTER to continue");
+                    input.nextLine();
+
                 }
             }
 
             if (choice == 0) {
-                System.out.println("Exiting...");
+                System.out.println("Quiting application...");
                 break;
             }
+        }
+    }
 
-            if (choice < 0 || choice > 10) {
-                System.out.println("Invalid choice, try again.");
+    private static int getValidChoice(Scanner input) {
+        int choice = -1;
+        boolean validChoice = false;
+
+        while (!validChoice) {
+            System.out.print("Enter choice: ");
+            try {
+                if (input.hasNextInt()) {
+                    choice = input.nextInt();
+                    input.nextLine();
+
+                    if (choice >= 0 && choice <= 12) {
+                        validChoice = true;
+                    } else {
+                        System.out.println("Invalid choice, try again (0-12).");
+                    }
+                } else {
+                    System.out.println("Invalid choice. Please enter a number.");
+                    input.nextLine();
+                }
+            } catch (Exception e) {
+                System.out.println("An unexpected input error occurred.");
+                input.nextLine();
             }
         }
+        return choice;
     }
 }

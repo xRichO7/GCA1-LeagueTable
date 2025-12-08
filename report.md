@@ -29,13 +29,13 @@ played or null/blank field values. This helps maintain the TeamRecords overall s
 
 # Defensive Coding
 
-![img.png](img.png)
+![img.png](images/img.png)
 
-![img_1.png](img_1.png)
+![img_1.png](images/img_1.png)
 
-![img_2.png](img_2.png)
+![img_2.png](images/img_2.png)
 
-![img_3.png](img_3.png)
+![img_3.png](images/img_3.png)
 
 Here we have examples of defensive coding throughout our project to ensure data integrity 
 and to prevent crashes by validating inputs at the point of entry. Here in our first example is setTeamName, which uses a ternary operator to handle a null input by converting it into an empty string allowing for value.length() == 0 to validate against both null and blank strings before throwing an IllegalArguementException which helps maintain our equals() and hashcode(). Second example we have setMatchesPlayed which ensures that the matches played aren't negative, preventing logic errors, while then in our third example setWinRate validates that the value is mathematically correct, lying between 0.0 and 1.0, keeping our data consistent> For our identifier fields as in our example setFoundDate, a simple null check is perfromed to guarantee the feld is never missing, which guards against possible NullPointerException errors that could crash the application later when accessing the objects properties.
@@ -69,6 +69,7 @@ URL: https://www.geeksforgeeks.org/java/equals-hashcode-methods-java/ (Accessed 
 | CSV Export | Y | |
 | Testing (JUnit + Coverage) | Y | |
 | Defensive Coding | Y | |
+
 
 
 

@@ -28,22 +28,29 @@ correctly throw an IllegalArgumentException when processing invalid input, which
 played or null/blank field values. This helps maintain the TeamRecords overall stability 
 
 <h2> Defensive Coding </h2>
-![img.png](img.png)
+
 Checking for Null/Blanks Strings (Team Name)
 Essential for maintaining the contract of equals()
 and hashCode() by ensuring the identifier is never blank/null
+![img.png](img.png)
 
-![img_1.png](img_1.png)
+
+
 Prevents simple logical errors, such as matches played cannot be
 negative 
+![img_1.png](img_1.png)
 
+
+Ensures the winrate is mathematically correct (between 0.0 and 1.0),
+keeps it consistent. 
 ![img_2.png](img_2.png)
 Ensures the winrate is mathematically correct (between 0.0 and 1.0),
 keeps it consistent. 
 
-![img_2.png](img_3.png)
 Crucial to prevent crashes later due to a NullPointExceptions 
 errors later when methods like getAge() for example attempt to access fields
+![img_3.png](img_3.png)
+
 
 <h2>Contributions<h2>
 We split this evenly as best we could. Daniel focused primarily on equals() and hashCode() methods in TeamRecords,
@@ -62,15 +69,18 @@ URL:https://www.baeldung.com/java-objects-hash-vs-objects-hashcode (Accessed Dec
 (2025)equals() and hashCode() methods in Java 
 URL: https://www.geeksforgeeks.org/java/equals-hashcode-methods-java/ (Accessed December 3rd, 2025)
 
-<h2>Component,Implemented</h2>,Notes
-Extended Dataset (1000 rows),Y,
-Entity Enhancements,Y,
-Collections & Lookup,Y,
-Equality & Hashing,Y,
-Advanced Queries,Y,
-CSV Export,Y,
-Testing (JUnit + Coverage),Y,
-Defensive Coding,Y,
+<h2>Implementation Matrix</h2>
+Component	                        Implemented?	                    Notes
+Extended Dataset (1000 rows)		    Y
+Entity Enhancements		              Y                               
+Collections & Lookup		            Y
+Equality & Hashing		              Y
+Advanced Queries		                Y
+CSV Export		                      Y
+Testing (JUnit + Coverage)		      Y
+Defensive Coding                    Y
+
+
 
 
 
